@@ -1,5 +1,5 @@
 # Ex02 Django ORM Web Application
-## Date: 5/12/26
+## Date: 07/12/2026
 
 ## AIM
 To develop a Django Application to store and retrieve data from a Vehicle Service Database platform using Object Relational Mapping(ORM).
@@ -31,38 +31,52 @@ Apply the migration files of the created app to the database
 Execute Django admin using localhost and create details for 10 entries
 
 ## PROGRAM
-...
-models.py
-
 from django.db import models
-from django.contrib import admin
 
-class Student_DB(models.Model):
-    Student_name = models.CharField(max_length=30)
-    roll_no = models.IntegerField(primary_key=True)
-    department = models.CharField(max_length=20)
+
+class Car(models.Model):
+    car_id = models.CharField(max_length=20, primary_key=True, help_text="Car ID")
+    brand = models.CharField(max_length=100)
+    model = models.CharField(max_length=100)
     year = models.IntegerField()
-    email = models.CharField(max_length=50)
+    price = models.IntegerField()
+    fuel_type = models.CharField(max_length=50)
+    quantity = models.IntegerField()
+    color = models.CharField(max_length=50)
 
-class Student_DBAdmin(admin.ModelAdmin):
-    list_display = ["Student_name", "roll_no", "department",
-                    "year", "email"]
+    def __str__(self):
+        return self.brand + " " + self.model
+        from django.db import migrations, models
 
-admin.py
 
-from django.contrib import admin
-from .models import Student_DB, Student_DBAdmin
+class Migration(migrations.Migration):
 
-admin.site.register(Student_DB, Student_DBAdmin)
+    initial = True
 
+    dependencies = [
+    ]
+
+    operations = [
+        migrations.CreateModel(
+            name='Car',
+            fields=[
+                ('car_id', models.CharField(help_text='Car ID', max_length=20, primary_key=True, serialize=False)),
+                ('brand', models.CharField(max_length=100)),
+                ('model', models.CharField(max_length=100)),
+                ('year', models.IntegerField()),
+                ('price', models.IntegerField()),
+                ('fuel_type', models.CharField(max_length=50)),
+                ('quantity', models.IntegerField()),
+                ('color', models.CharField(max_length=50)),
+            ],
+        ),
+    ]
 
 
 
 ## OUTPUT
 
-![alt text](<Screenshot 2026-12-05 205012.png>)
-
-
+<img width="1913" height="872" alt="Screenshot 2026-12-07 231304" src="https://github.com/user-attachments/assets/1403395e-91bd-48d5-845b-78a886f01111" />
 
 
 ## RESULT
